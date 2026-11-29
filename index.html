@@ -32,8 +32,16 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,setDoc,getDoc,updateDoc,onSnapshot,addDoc,getDocs,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-// Ganti config Firebase milikmu. Jangan masukkan API key AI di sini.
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_APP_ID"};
+  
+const firebaseConfig = {
+    apiKey: "AIzaSyCBQvFyug8s5_9g01dws4NjNrRQZC1PCnQ",
+    authDomain: "eduplay-23dbb.firebaseapp.com",
+    projectId: "eduplay-23dbb",
+    storageBucket: "eduplay-23dbb.firebasestorage.app",
+    messagingSenderId: "137252821902",
+    appId: "1:137252821902:web:d420da868bb3f59bd922df",
+    measurementId: "G-ECE7QHX05C"
+  };
 const $=id=>document.getElementById(id);let db,uid,roomId,roomData,quiz,players=[],unRoom,unPlayers,unAnswers,timer,advanceLock=false,answered=false;
 let quizzes=JSON.parse(localStorage.getItem("eduplay_quizzes")||"[]");
 const demo=[{q:"Planet terbesar di tata surya adalah ...",a:["Mars","Jupiter","Venus","Merkurius"],correct:1,explanation:"Jupiter adalah planet terbesar."},{q:"Hasil 12 × 8 adalah ...",a:["86","92","96","108"],correct:2,explanation:"12 dikali 8 sama dengan 96."},{q:"Proses tumbuhan membuat makanan disebut ...",a:["Fotosintesis","Respirasi","Evaporasi","Adaptasi"],correct:0,explanation:"Fotosintesis menggunakan cahaya untuk membuat makanan."},{q:"Sila ke-3 Pancasila berbunyi ...",a:["Keadilan sosial","Persatuan Indonesia","Ketuhanan Yang Maha Esa","Kemanusiaan"],correct:1,explanation:"Sila ketiga adalah Persatuan Indonesia."},{q:"Benua terbesar di dunia adalah ...",a:["Afrika","Eropa","Asia","Australia"],correct:2,explanation:"Asia merupakan benua terbesar."}];
